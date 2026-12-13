@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Money_Counter"
+             x:Class="Money_Counter.MainPage"
+             Title="Money Counter"
+             BackgroundColor="{AppThemeBinding Light=#F3F6FA, Dark=#0D1724}">
+
+    <!-- On wide screens (desktop) the content is kept in a centred column with empty side bars and
+         separator lines; on phones it fills the width (see CenteredFrame.cs). -->
+    <local:CenteredFrame BackgroundColor="{AppThemeBinding Light=#E6ECF3, Dark=#070E17}"
+                         ColumnColor="{AppThemeBinding Light=#F3F6FA, Dark=#0D1724}"
+                         LineColor="{AppThemeBinding Light=#CBD5E1, Dark=#2A4259}">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,24" Spacing="20">
+
+                <!-- Brand header -->
+                <Border BackgroundColor="#172D45"
+                        StrokeThickness="0"
+                        Padding="22"
+                        StrokeShape="RoundRectangle 24">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                        <Border Grid.Column="0"
+                                WidthRequest="66"
+                                HeightRequest="66"
+                                BackgroundColor="#29445F"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 20"
+                                VerticalOptions="Center">
+                            <Image Source="{local:ImageResource icon_wallet.png}" WidthRequest="38" HeightRequest="38"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center"
+                                             Spacing="4">
+                            <Label Text="MONEY COUNTER"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   CharacterSpacing="1.4"
+                                   TextColor="White" />
+                            <Label Text="{local:Tr Main_Tagline}"
+                                   FontSize="14"
+                                   TextColor="#D3DFEA" />
+                            <Label Text="{local:Tr Main_Steps}"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   CharacterSpacing="0.8"
+                                   TextColor="#36C98F" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{local:Tr Main_Choose}"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#172D45, Dark=#F3F6FA}" />
+                    <Label Text="{local:Tr Main_ChooseHint}"
+                           FontSize="13"
+                           TextColor="{AppThemeBinding Light=#718096, Dark=#AFC0D0}" />
+                </VerticalStackLayout>
+
+                <!-- Basic calculator navigation card -->
+                <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#172D45}"
+                        Stroke="{AppThemeBinding Light=#E1E8F0, Dark=#29445F}"
+                        StrokeThickness="1"
+                        Padding="18"
+                        StrokeShape="RoundRectangle 20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnOpenBasicClicked" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="62,*,Auto"
+                          ColumnSpacing="14"
+                          VerticalOptions="Center">
+                        <Border Grid.Column="0"
+                                WidthRequest="58"
+                                HeightRequest="58"
+                                BackgroundColor="{AppThemeBinding Light=#172D45, Dark=#29445F}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 17"
+                                VerticalOptions="Center">
+                            <Image Source="{local:ImageResource icon_calculator.png}" WidthRequest="32" HeightRequest="32"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="4"
+                                             VerticalOptions="Center">
+                            <Label Text="{local:Tr Nav_Basic}"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#172D45, Dark=#F3F6FA}" />
+                            <Label Text="{local:Tr Main_BasicDesc}"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#718096, Dark=#AFC0D0}"
+                                   LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="30"
+                               TextColor="#36C98F"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- Advanced calculator navigation card -->
+                <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#172D45}"
+                        Stroke="{AppThemeBinding Light=#E1E8F0, Dark=#29445F}"
+                        StrokeThickness="1"
+                        Padding="18"
+                        StrokeShape="RoundRectangle 20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnOpenAdvancedCalculatorClicked" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="62,*,Auto"
+                          ColumnSpacing="14"
+                          VerticalOptions="Center">
+                        <Border Grid.Column="0"
+                                WidthRequest="58"
+                                HeightRequest="58"
+                                BackgroundColor="{AppThemeBinding Light=#172D45, Dark=#29445F}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 17"
+                                VerticalOptions="Center">
+                            <Image Source="{local:ImageResource icon_calendar.png}" WidthRequest="32" HeightRequest="32"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="4"
+                                             VerticalOptions="Center">
+                            <Label Text="{local:Tr Nav_Advanced}"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#172D45, Dark=#F3F6FA}" />
+                            <Label Text="{local:Tr Main_AdvancedDesc}"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#718096, Dark=#AFC0D0}"
+                                   LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="30"
+                               TextColor="#36C98F"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+
+                <!-- Settings navigation card -->
+                <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#172D45}"
+                        Stroke="{AppThemeBinding Light=#E1E8F0, Dark=#29445F}"
+                        StrokeThickness="1"
+                        Padding="18"
+                        StrokeShape="RoundRectangle 20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnOpenSettingsClicked" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="62,*,Auto" ColumnSpacing="14" VerticalOptions="Center">
+                        <Border Grid.Column="0"
+                                WidthRequest="58"
+                                HeightRequest="58"
+                                BackgroundColor="{AppThemeBinding Light=#172D45, Dark=#29445F}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 17"
+                                VerticalOptions="Center">
+                            <Image Source="{local:ImageResource icon_settings.png}" WidthRequest="32" HeightRequest="32"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                            <Label Text="{local:Tr Nav_Settings}" FontSize="17" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#172D45, Dark=#F3F6FA}" />
+                            <Label Text="{local:Tr Main_SettingsDesc}" FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#718096, Dark=#AFC0D0}"
+                                   LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" Text="›" FontSize="30"
+                               TextColor="#36C98F" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <Label Text="{local:Tr Main_Footer}"
+                       FontSize="11"
+                       TextColor="{AppThemeBinding Light=#8794A5, Dark=#91A4B7}"
+                       HorizontalTextAlignment="Center" />
+
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </local:CenteredFrame>
+</ContentPage>

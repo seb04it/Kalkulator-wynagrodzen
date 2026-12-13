@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Money_Counter"
+             x:Class="Money_Counter.BasicCalculatorPage"
+             Title="{local:Tr Nav_Basic}"
+             BackgroundColor="{AppThemeBinding Light=#F3F6FA, Dark=#0D1724}">
+
+    <!-- On wide screens (desktop) the content is kept in a centred column with empty side bars and
+         separator lines; on phones it fills the width (see CenteredFrame.cs). -->
+    <local:CenteredFrame BackgroundColor="{AppThemeBinding Light=#E6ECF3, Dark=#070E17}"
+                         ColumnColor="{AppThemeBinding Light=#F3F6FA, Dark=#0D1724}"
+                         LineColor="{AppThemeBinding Light=#CBD5E1, Dark=#2A4259}">
+        <ScrollView>
+            <VerticalStackLayout Padding="16,18" Spacing="16">
+
+                <!-- Screen header -->
+                <Border BackgroundColor="#172D45"
+                        StrokeThickness="0"
+                        Padding="18"
+                        StrokeShape="RoundRectangle 20">
+                    <Grid ColumnDefinitions="54,*" ColumnSpacing="12">
+                        <Border WidthRequest="50"
+                                HeightRequest="50"
+                                BackgroundColor="#29445F"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 15"
+                                VerticalOptions="Center">
+                            <Image Source="{local:ImageResource icon_calculator.png}" WidthRequest="28" HeightRequest="28"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center"
+                                             Spacing="3">
+                            <Label Text="{local:Tr Nav_Basic}"
+                                   FontSize="21"
+                                   FontAttributes="Bold"
+                                   TextColor="White" />
+                            <Label Text="{local:Tr Basic_Subtitle}"
+                                   FontSize="12"
+                                   TextColor="#D3DFEA" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Pay period -->
+                <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#172D45}"
+                        Stroke="{AppThemeBinding Light=#E1E8F0, Dark=#29445F}"
+                        StrokeThickness="1"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 18">
+                    <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="10">
+                            <Border WidthRequest="30" HeightRequest="30"
+                                    BackgroundColor="{AppThemeBinding Light=#172D45, Dark=#29445F}"
+                                    StrokeThickness="0" StrokeShape="RoundRectangle 9"
+                                    VerticalOptions="Center">
+                                <Image Source="{local:ImageResource icon_calendar_sm.png}" WidthRequest="18" HeightRequest="18"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="{local:Tr Common_Period}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=#172D45, Dark=#F3F6FA}" />
+                        </HorizontalStackLayout>
+                        <Grid RowDefinitions="Auto,Auto" RowSpacing="10">
+                            <VerticalStackLayout Grid.Row="0" Spacing="5">
+                                <Label Text="{local:Tr Common_Month}" Style="{StaticResource FieldLabel}" />
+                                <Border Style="{StaticResource PickerFrame}">
+                                    <Picker x:Name="MonthPicker"
+                                            Title="{local:Tr Common_PickMonth}"
+                                            Style="{StaticResource FormPicker}" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="1" Spacing="5">
+                                <Label Text="{local:Tr Common_Year}" Style="{StaticResource FieldLabel}" />
+                                <Border Style="{StaticResource PickerFrame}">
+                                    <Picker x:Name="YearPicker"
+                                            Title="{local:Tr Common_PickYear}"
+                                            Style="{StaticResource FormPicker}" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Hours and rate -->
+                <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#172D45}"
+                        Stroke="{AppThemeBinding Light=#E1E8F0, Dark=#29445F}"
+                        StrokeThickness="1"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 18">
+                    <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="10">
+                            <Border WidthRequest="30" HeightRequest="30"
+                                    BackgroundColor="{AppThemeBinding Light=#172D45, Dark=#29445F}"
+                                    StrokeThickness="0" StrokeShape="RoundRectangle 9"
+                                    VerticalOptions="Center">
+                                <Image Source="{local:ImageResource icon_clock_sm.png}" WidthRequest="18" HeightRequest="18"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="{local:Tr Basic_WorkTime}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=#172D45, Dark=#F3F6FA}" />
+                        </HorizontalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{local:Tr Basic_Hours}" Style="{StaticResource FieldLabel}" />
+                            <Entry x:Name="HoursEntry"
+                                   Placeholder="{local:Tr Basic_HoursPh}"
+                                   Keyboard="Numeric"
+                                   Style="{StaticResource FormEntry}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{local:Tr Common_Rate}" Style="{StaticResource FieldLabel}" />
+                            <Entry x:Name="RateEntry"
+                                   Placeholder="{local:Tr Common_RatePh}"
+                                   Keyboard="Numeric"
+                                   Style="{StaticResource FormEntry}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{local:Tr Basic_NightHours}" Style="{StaticResource FieldLabel}" />
+                            <Entry x:Name="NightHoursEntry"
+                                   Placeholder="{local:Tr Basic_NightPh}"
+                                   Keyboard="Numeric"
+                                   Style="{StaticResource FormEntry}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Deductions -->
+                <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#172D45}"
+                        Stroke="{AppThemeBinding Light=#E1E8F0, Dark=#29445F}"
+                        StrokeThickness="1"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 18">
+                    <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="10">
+                            <Border WidthRequest="30" HeightRequest="30"
+                                    BackgroundColor="{AppThemeBinding Light=#172D45, Dark=#29445F}"
+                                    StrokeThickness="0" StrokeShape="RoundRectangle 9"
+                                    VerticalOptions="Center">
+                                <Image Source="{local:ImageResource icon_money_sm.png}" WidthRequest="18" HeightRequest="18"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="{local:Tr Basic_Extras}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=#172D45, Dark=#F3F6FA}" />
+                        </HorizontalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{local:Tr Common_Deductions}" Style="{StaticResource FieldLabel}" />
+                            <Entry x:Name="TaxEntry"
+                                   Placeholder="{local:Tr Common_DeductionsPh}"
+                                   Keyboard="Numeric"
+                                   Style="{StaticResource FormEntry}" />
+                            <Label Text="{local:Tr Common_DeductionsHint}"
+                                   FontSize="11"
+                                   TextColor="{AppThemeBinding Light=#718096, Dark=#AFC0D0}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{local:Tr Common_MinWage}" Style="{StaticResource FieldLabel}" />
+                            <Entry x:Name="MinimumWageEntry"
+                                   Text="4806"
+                                   Keyboard="Numeric"
+                                   Style="{StaticResource FormEntry}" />
+                            <Label Text="{local:Tr Basic_MinWageHint}"
+                                   FontSize="11"
+                                   TextColor="{AppThemeBinding Light=#718096, Dark=#AFC0D0}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="{local:Tr Basic_Calculate}"
+                        Clicked="OnCalculateClicked"
+                        Style="{StaticResource PrimaryActionButton}" />
+
+                <!-- Calculation result -->
+                <Border BackgroundColor="{AppThemeBinding Light=#E7F7F0, Dark=#163A31}"
+                        Stroke="{AppThemeBinding Light=#C7EBDD, Dark=#245744}"
+                        StrokeThickness="1"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 18">
+                    <VerticalStackLayout Spacing="8">
+                        <HorizontalStackLayout Spacing="10">
+                            <Border WidthRequest="30" HeightRequest="30"
+                                    BackgroundColor="{AppThemeBinding Light=#172D45, Dark=#29445F}"
+                                    StrokeThickness="0" StrokeShape="RoundRectangle 9"
+                                    VerticalOptions="Center">
+                                <Image Source="{local:ImageResource icon_chart_sm.png}" WidthRequest="18" HeightRequest="18"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="{local:Tr Common_Summary}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=#176B4A, Dark=#75D6A9}" />
+                        </HorizontalStackLayout>
+                        <Label x:Name="ResultLabel"
+                               FontSize="14"
+                               TextColor="{AppThemeBinding Light=#173D32, Dark=#E1F7EC}"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </local:CenteredFrame>
+</ContentPage>
